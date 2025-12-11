@@ -1,0 +1,10 @@
+// backend/routes/me.js
+const express = require("express");
+const auth = require("../middleware/auth");
+const router = express.Router();
+
+router.get("/me", auth, (req, res) => {
+  res.json({ user: req.user });
+});
+
+module.exports = router;
